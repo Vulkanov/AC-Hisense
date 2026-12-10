@@ -2418,11 +2418,11 @@ void ACHIClimate::parse_status_102_(const std::vector<uint8_t> &b, bool from_wri
     // Decode only the wind field here. The independent Quiet preset flag is
     // read below and must never rewrite the manual fan speed.
     switch (decode_wind_code(raw_wind)) {
-      case WindSpeed::QUIET:  fan_ = climate::CLIMATE_FAN_QUIET;  break;
-      case WindSpeed::LOW:    fan_ = climate::CLIMATE_FAN_LOW;    break;
-      case WindSpeed::MEDIUM: fan_ = climate::CLIMATE_FAN_MEDIUM; break;
-      case WindSpeed::HIGH:   fan_ = climate::CLIMATE_FAN_HIGH;   break;
-      case WindSpeed::TURBO:
+      case WindSpeed::WIND_QUIET:  fan_ = climate::CLIMATE_FAN_QUIET;  break;
+      case WindSpeed::WIND_LOW:    fan_ = climate::CLIMATE_FAN_LOW;    break;
+      case WindSpeed::WIND_MEDIUM: fan_ = climate::CLIMATE_FAN_MEDIUM; break;
+      case WindSpeed::WIND_HIGH:   fan_ = climate::CLIMATE_FAN_HIGH;   break;
+      case WindSpeed::WIND_TURBO:
         fan_ = climate::CLIMATE_FAN_HIGH;
         fan_turbo_ = true;
         break;
@@ -3549,14 +3549,14 @@ uint8_t ACHIClimate::encode_fan_byte_(climate::ClimateFanMode f, bool turbo_fan)
   // AUTO is the special case: its action value is 0x01, not the
   // status-derived value 0x02 that was accepted in the old full-state frame.
   if (turbo_fan)
-    return encode_wind_action(WindSpeed::TURBO);
+    return encode_wind_action(WindSpeed::WIND_TURBO);
 
   switch (f) {
-    case climate::CLIMATE_FAN_LOW:    return encode_wind_action(WindSpeed::LOW);
-    case climate::CLIMATE_FAN_MEDIUM: return encode_wind_action(WindSpeed::MEDIUM);
-    case climate::CLIMATE_FAN_HIGH:   return encode_wind_action(WindSpeed::HIGH);
-    case climate::CLIMATE_FAN_QUIET:  return encode_wind_action(WindSpeed::QUIET);
-    default:                          return encode_wind_action(WindSpeed::AUTO);
+    case climate::CLIMATE_FAN_LOW:    return encode_wind_action(WindSpeed::WIND_LOW);
+    case climate::CLIMATE_FAN_MEDIUM: return encode_wind_action(WindSpeed::WIND_MEDIUM);
+    case climate::CLIMATE_FAN_HIGH:   return encode_wind_action(WindSpeed::WIND_HIGH);
+    case climate::CLIMATE_FAN_QUIET:  return encode_wind_action(WindSpeed::WIND_QUIET);
+    default:                          return encode_wind_action(WindSpeed::WIND_AUTO);
   }
 }
 
